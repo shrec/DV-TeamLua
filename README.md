@@ -1,6 +1,15 @@
 # DevEmu Lua and MUPF Developer Documentation
 
-Public documentation for developers who build server scripts and server-delivered client UI plugins for DevEmu MU Online.
+Public documentation for developers who build server scripts and server-delivered client UI plugins for DevEmu MU Online. It also holds configuration guides for server administrators.
+
+## Server administration
+
+Configuration guides for administrators and testers who edit the GameServer data files. Each rule in them was checked against the GameServer code.
+
+| Guide | English | Русский |
+|---|---|---|
+| Monster drops: what drops when a monster dies, every drop file and attribute, rate units, troubleshooting | [Monster Drop System](docs/Monster-Drop-System.md) | [Система дропа монстров](docs/Monster-Drop-System.ru.md) |
+| Item bags: boxes, boss and event rewards, the bag registry, every bag file element, troubleshooting | [Item Bag System](docs/Item-Bag-System.md) | [Система item bag](docs/Item-Bag-System.ru.md) |
 
 ## Choose the correct development model
 
