@@ -492,6 +492,27 @@ Set the game server window title. If `aIndex` is invalid, broadcasts to all wind
 SetWindowText(-1, "MyServer | " .. GetGameServerCurUser() .. " online")
 ```
 
+### `SetFreePKZone(map, x1, y1, x2, y2, on)` → number
+Switches a temporary free-PK rectangle on (`on = 1`) or off (`on = 0`), for example for the length of an event.
+Returns `1` when done and `0` when the arguments are refused (the map does not exist, a coordinate is outside
+`0..255`, `on` is not 0 or 1); a refused call changes nothing.
+
+- Edges are inclusive; corners given in any order mean the same rectangle.
+- A player standing inside may attack other players without Ctrl/Alt, and a kill there gives no PK status,
+  the same as a `WorldFreePK.xml` zone.
+- Players inside are shown to everyone (themselves included) as murderers while they stand there, so the client lets
+  others click them without Ctrl. Their real PK level does not change; the display updates within a second of
+  entering or leaving.
+- Adding the same rectangle twice keeps one; `on = 0` removes only the rectangle with exactly this map and corners.
+- Zones live in memory only: they are not saved, survive a `WorldFreePK.xml` reload, and are gone after a server restart.
+
+```lua
+-- event start: Lorencia square becomes free PK
+SetFreePKZone(MAP_LORENCIA, 130, 110, 150, 140, 1)
+-- event end: switch the same rectangle off again
+SetFreePKZone(MAP_LORENCIA, 130, 110, 150, 140, 0)
+```
+
 ---
 
 ## Permissions

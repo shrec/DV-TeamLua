@@ -256,3 +256,4 @@ See also [Writing Plugins](Writing-Plugins.md) and [MUPF Server API](MUPF-Server
 | `CalculateCharacter(aIndex)` | 1 | aIndex:int | nil (-1 if no player) | Recalculates the player's character stats |
 | `UpdatePlayerLevels(aIndex)` | 1 | aIndex:int | nil (-1 if no player) | Recomputes/updates the player's levels |
 | `ExpSend(aIndex, Exp)` | 2 | aIndex:int, Exp:number | nil (-1 if no player) | Grants the player experience |
+| `SetFreePKZone(map, x1, y1, x2, y2, on)` | 6 | map:int, x1:int, y1:int, x2:int, y2:int, on:int (1 add, 0 remove) | int (1 done, 0 refused) | Switches a temporary free-PK rectangle on or off; players inside attack without Ctrl/Alt (see Server-Global-Functions, Map & World) |
